@@ -1,0 +1,26 @@
+# Campus Fix — Electronic Issue Reporting System
+
+Report and track campus issues (computers, projectors, fans, lights, Wi-Fi) with descriptions and photos.
+Admins manage complaints and see statistics. Built with Next.js 14 + Supabase + Tailwind.
+
+## Features
+- Email/password auth; students and admins
+- Report form with category, location, urgency, description and up to 3 photos
+- Status tracking: **Pending → In Progress → Resolved**, with an activity timeline and admin notes
+- Admin dashboard: KPIs, charts (status, category, 14-day trend), search/filter, status management, CSV export
+- Mobile-first responsive UI; security via Postgres Row Level Security
+
+## Quick start
+```bash
+npm install
+cp .env.example .env.local   # add your Supabase URL + anon key
+npm run dev
+```
+Run `supabase/schema.sql` in the Supabase SQL editor first. To make yourself admin:
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'you@campus.edu');
+```
+For quick testing, disable "Confirm email" in Supabase → Authentication → Providers → Email.
+
+See `CLAUDE.md` for architecture and conventions.
