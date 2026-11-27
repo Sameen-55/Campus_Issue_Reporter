@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type SetAllCookies } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Profile } from "../types";
@@ -12,7 +12,7 @@ export function createClient() {
       db: { schema: "campus_issues" },
       cookies: {
         getAll: () => cookieStore.getAll(),
-        setAll(list) {
+        setAll(list: Parameters<SetAllCookies>[0]) {
           try {
             list.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
           } catch {

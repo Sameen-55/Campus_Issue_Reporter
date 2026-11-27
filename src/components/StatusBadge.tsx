@@ -9,6 +9,8 @@ export function StatusBadge({ status }: { status: string }) {
   );
 }
 
+export default StatusBadge;
+
 export function PriorityBadge({ priority }: { priority: string }) {
   const p = priorityOf(priority);
   return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.classes}`}>{p.label}</span>;
