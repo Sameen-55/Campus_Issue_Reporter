@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { STATUSES, categoryMeta, formatDateTime } from '@/lib/constants';
-import type { AdminComplaint, Status } from '@/lib/types';
-import StatusBadge from './StatusBadge';
+import { STATUSES, categoryMeta, formatDateTime, type Status } from '@/lib/constants';
+import type { Issue } from '@/lib/types';
+import { StatusBadge } from './StatusBadge';
 
-export default function AdminComplaintCard({ complaint }: { complaint: AdminComplaint }) {
+export default function AdminComplaintCard({ complaint }: { complaint: Issue }) {
   const router = useRouter();
   const cat = categoryMeta(complaint.category);
   const [status, setStatus] = useState<Status>(complaint.status);
@@ -24,7 +24,7 @@ export default function AdminComplaintCard({ complaint }: { complaint: AdminComp
 
     const supabase = createClient();
     const { error } = await supabase
-      .from('complaints')
+      .from('issues')
       .update({ status, admin_note: note.trim() || null })
       .eq('id', complaint.id);
 
@@ -40,16 +40,20 @@ export default function AdminComplaintCard({ complaint }: { complaint: AdminComp
   return (
     <article className="card overflow-hidden">
       <div className="flex flex-col gap-4 p-4 sm:p-5 md:flex-row">
-        {complaint.image_url && (
-          <a href={complaint.image_url} target="_blank" rel="noreferrer" className="block shrink-0 md:w-44" aria-label="Open photo in a new tab">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={complaint.image_url}
-              alt={`Photo for ${complaint.title}`}
-              loading="lazy"
-              className="h-44 w-full rounded-xl border border-slate-200 object-cover md:h-36"
-            />
-          </a>
+        {complaint.image_urls.length > 0 && (
+          <div className="grid shrink-0 grid-cols-2 gap-2 md:w-44">
+            {complaint.image_urls.map((url) => (
+              <a key={url} href={url} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl border border-slate-200" aria-label="Open photo in a new tab">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={url}
+                  alt={`Photo for ${complaint.title}`}
+                  loading="lazy"
+                  className="aspect-square w-full object-cover"
+                />
+              </a>
+            ))}
+          </div>
         )}
 
         <div className="min-w-0 flex-1">
@@ -66,7 +70,6 @@ export default function AdminComplaintCard({ complaint }: { complaint: AdminComp
           </p>
           <p className="mt-0.5 text-xs text-slate-500">
             👤 {reporter?.full_name || 'Unknown'}
-            {reporter?.email ? ` · ${reporter.email}` : ''}
           </p>
           <p className="mt-2 whitespace-pre-line break-words text-sm text-slate-700">{complaint.description}</p>
         </div>

@@ -1,5 +1,4 @@
-import { STATUSES } from '@/lib/constants';
-import type { Status } from '@/lib/types';
+import { STATUSES, type Status } from '@/lib/constants';
 
 /** Three-step progress indicator: Pending -> In Progress -> Resolved */
 export default function StatusTracker({ status }: { status: Status }) {

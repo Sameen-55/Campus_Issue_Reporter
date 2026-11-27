@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import AdminComplaintCard from '@/components/AdminComplaintCard';
 import { CATEGORIES, STATUSES, isCategory, isStatus } from '@/lib/constants';
-import type { AdminComplaint } from '@/lib/types';
+import type { Issue } from '@/lib/types';
 
 export const metadata = { title: 'Manage complaints - Campus Fix' };
 
@@ -18,8 +18,8 @@ export default async function AdminComplaintsPage({
   const q = (searchParams.q ?? '').trim().slice(0, 80);
 
   let query = supabase
-    .from('complaints')
-    .select('*, profiles(full_name, email)')
+    .from('issues')
+    .select('*, profiles(full_name)')
     .order('created_at', { ascending: false });
 
   if (status) query = query.eq('status', status);
@@ -31,7 +31,7 @@ export default async function AdminComplaintsPage({
   }
 
   const { data, error } = await query;
-  const complaints = (data ?? []) as unknown as AdminComplaint[];
+  const complaints = (data ?? []) as Issue[];
   const filtered = Boolean(status || category || q);
 
   return (

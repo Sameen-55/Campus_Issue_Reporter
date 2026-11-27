@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { CATEGORIES, IMAGE_TYPES, MAX_IMAGE_MB } from '@/lib/constants';
-import type { Category } from '@/lib/types';
+import type { Category } from '@/lib/constants';
 
 export default function ReportForm({ defaultCategory }: { defaultCategory?: Category }) {
   const router = useRouter();
@@ -32,7 +32,7 @@ export default function ReportForm({ defaultCategory }: { defaultCategory?: Cate
       setPreview(null);
       return;
     }
-    if (!IMAGE_TYPES.includes(f.type)) {
+    if (!IMAGE_TYPES.some((type) => type === f.type)) {
       setError('Please choose a JPG, PNG, WebP or GIF image.');
       e.target.value = '';
       return;

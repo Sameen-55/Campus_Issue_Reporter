@@ -30,7 +30,18 @@ export const STORAGE_BUCKET = "campus-issue-images";
 
 export const MAX_IMAGES = 3;
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const MAX_IMAGE_MB = MAX_IMAGE_BYTES / (1024 * 1024);
+export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
 
 export const categoryOf = (v: string) => CATEGORIES.find((c) => c.value === v);
+export const categoryMeta = (v: string) =>
+  categoryOf(v) ?? { value: v, label: v, icon: "", hint: "" };
 export const statusOf = (v: string) => STATUSES.find((s) => s.value === v) ?? STATUSES[0];
 export const priorityOf = (v: string) => PRIORITIES.find((p) => p.value === v) ?? PRIORITIES[1];
+
+export const isCategory = (v: unknown): v is Category =>
+  typeof v === "string" && CATEGORIES.some((category) => category.value === v);
+export const isStatus = (v: unknown): v is Status =>
+  typeof v === "string" && STATUSES.some((status) => status.value === v);
+
+export { formatDate as formatDateTime } from "./format";

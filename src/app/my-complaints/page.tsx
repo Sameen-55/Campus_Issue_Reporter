@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import ComplaintCard from '@/components/ComplaintCard';
 import { STATUSES, isStatus } from '@/lib/constants';
-import type { Complaint } from '@/lib/types';
+import type { Issue } from '@/lib/types';
 
 export const metadata = { title: 'My complaints - Campus Fix' };
 
@@ -19,12 +19,12 @@ export default async function MyComplaintsPage({
   if (!user) redirect('/login?next=/my-complaints');
 
   const { data, error } = await supabase
-    .from('complaints')
+    .from('issues')
     .select('*')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false });
 
-  const all = (data ?? []) as Complaint[];
+  const all = (data ?? []) as Issue[];
   const active = isStatus(searchParams.status) ? searchParams.status : undefined;
   const complaints = active ? all.filter((c) => c.status === active) : all;
 

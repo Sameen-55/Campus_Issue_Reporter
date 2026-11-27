@@ -1,30 +1,35 @@
 import { categoryMeta, formatDateTime } from '@/lib/constants';
-import type { Complaint } from '@/lib/types';
-import StatusBadge from './StatusBadge';
+import type { Issue } from '@/lib/types';
+import { StatusBadge } from './StatusBadge';
 import StatusTracker from './StatusTracker';
 
-export default function ComplaintCard({ complaint }: { complaint: Complaint }) {
+export default function ComplaintCard({ complaint }: { complaint: Issue }) {
   const cat = categoryMeta(complaint.category);
 
   return (
     <article className="card overflow-hidden">
       <div className="flex flex-col gap-4 p-4 sm:flex-row sm:p-5">
-        {complaint.image_url && (
-          <a
-            href={complaint.image_url}
-            target="_blank"
-            rel="noreferrer"
-            className="block shrink-0 sm:w-40"
-            aria-label="Open photo in a new tab"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={complaint.image_url}
-              alt={`Photo for ${complaint.title}`}
-              loading="lazy"
-              className="h-40 w-full rounded-xl border border-slate-200 object-cover sm:h-32"
-            />
-          </a>
+        {complaint.image_urls.length > 0 && (
+          <div className="grid shrink-0 grid-cols-2 gap-2 sm:w-40">
+            {complaint.image_urls.map((url) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className="block overflow-hidden rounded-xl border border-slate-200"
+                aria-label="Open photo in a new tab"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={url}
+                  alt={`Photo for ${complaint.title}`}
+                  loading="lazy"
+                  className="aspect-square w-full object-cover"
+                />
+              </a>
+            ))}
+          </div>
         )}
 
         <div className="min-w-0 flex-1">
